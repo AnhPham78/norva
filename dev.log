@@ -1,0 +1,152 @@
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.1.21:3001
+- Environments: .env.local
+✓ Ready in 757ms
+
+ GET / 200 in 1134ms (next.js: 147ms, proxy.ts: 303ms, application-code: 683ms)
+ GET / 200 in 248ms (next.js: 13ms, proxy.ts: 16ms, application-code: 219ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="vi"
+                          className="inter_e139b395-module__0ZMDHG__variable"
+-                         data-yd-content-ready="true"
+                        >
+                  ...
+ 
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'auth')
+    at Header.useEffect (src/components/layout/Header.tsx:19:14)
+    at RootLayout (src\app\layout.tsx:67:9)
+  17 |   useEffect(() => {
+  18 |     const supabase = createClient()
+> 19 |     supabase.auth.getUser().then(({ data }) => setUser(data.user))
+     |              ^
+  20 |     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+  21 |       setUser(session?.user ?? null)
+  22 |     })
+✓ Compiled in 587ms
+ GET / 200 in 435ms (next.js: 114ms, proxy.ts: 70ms, application-code: 251ms)
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'auth')
+    at Header.useEffect (src/components/layout/Header.tsx:19:14)
+    at RootLayout (src\app\layout.tsx:67:9)
+  17 |   useEffect(() => {
+  18 |     const supabase = createClient()
+> 19 |     supabase.auth.getUser().then(({ data }) => setUser(data.user))
+     |              ^
+  20 |     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+  21 |       setUser(session?.user ?? null)
+  22 |     })
+ GET /? 200 in 146ms (next.js: 7ms, proxy.ts: 11ms, application-code: 129ms)
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'auth')
+    at Header.useEffect (src/components/layout/Header.tsx:19:14)
+    at RootLayout (src\app\layout.tsx:67:9)
+  17 |   useEffect(() => {
+  18 |     const supabase = createClient()
+> 19 |     supabase.auth.getUser().then(({ data }) => setUser(data.user))
+     |              ^
+  20 |     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+  21 |       setUser(session?.user ?? null)
+  22 |     })
+Debugger listening on ws://127.0.0.1:9229/1795b879-d865-41de-b228-9b7ea3c745b1
+For help, see: https://nodejs.org/en/docs/inspector
+ GET / 200 in 269ms (next.js: 7ms, proxy.ts: 14ms, application-code: 248ms)
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'auth')
+    at Header.useEffect (src/components/layout/Header.tsx:19:14)
+    at RootLayout (src\app\layout.tsx:67:9)
+  17 |   useEffect(() => {
+  18 |     const supabase = createClient()
+> 19 |     supabase.auth.getUser().then(({ data }) => setUser(data.user))
+     |              ^
+  20 |     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+  21 |       setUser(session?.user ?? null)
+  22 |     })
+ GET / 200 in 230ms (next.js: 10ms, proxy.ts: 15ms, application-code: 205ms)
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'auth')
+    at Header.useEffect (src/components/layout/Header.tsx:19:14)
+    at RootLayout (src\app\layout.tsx:67:9)
+  17 |   useEffect(() => {
+  18 |     const supabase = createClient()
+> 19 |     supabase.auth.getUser().then(({ data }) => setUser(data.user))
+     |              ^
+  20 |     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+  21 |       setUser(session?.user ?? null)
+  22 |     })
+ GET / 200 in 165ms (next.js: 7ms, proxy.ts: 10ms, application-code: 148ms)
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'auth')
+    at Header.useEffect (src/components/layout/Header.tsx:19:14)
+    at RootLayout (src\app\layout.tsx:67:9)
+  17 |   useEffect(() => {
+  18 |     const supabase = createClient()
+> 19 |     supabase.auth.getUser().then(({ data }) => setUser(data.user))
+     |              ^
+  20 |     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+  21 |       setUser(session?.user ?? null)
+  22 |     })
+ GET / 200 in 163ms (next.js: 7ms, proxy.ts: 9ms, application-code: 147ms)
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'auth')
+    at Header.useEffect (src/components/layout/Header.tsx:19:14)
+    at RootLayout (src\app\layout.tsx:67:9)
+  17 |   useEffect(() => {
+  18 |     const supabase = createClient()
+> 19 |     supabase.auth.getUser().then(({ data }) => setUser(data.user))
+     |              ^
+  20 |     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+  21 |       setUser(session?.user ?? null)
+  22 |     })
+✓ Compiled in 82ms
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET / 200 in 659ms (next.js: 115ms, proxy.ts: 131ms, application-code: 413ms)
+✓ Compiled in 59ms
+ GET / 200 in 288ms (next.js: 106ms, proxy.ts: 106ms, application-code: 77ms)
+ GET / 200 in 337ms (next.js: 7ms, proxy.ts: 12ms, application-code: 318ms)
+ GET / 200 in 19ms (next.js: 5ms, proxy.ts: 7ms, application-code: 7ms)
+ GET / 200 in 18ms (next.js: 5ms, proxy.ts: 7ms, application-code: 6ms)
+ GET / 200 in 20ms (next.js: 6ms, proxy.ts: 6ms, application-code: 8ms)
+ GET /san-pham 200 in 1356ms (next.js: 910ms, proxy.ts: 6ms, application-code: 440ms)
+ GET / 200 in 444ms (next.js: 75ms, proxy.ts: 115ms, application-code: 254ms)
+ GET / 200 in 177ms (next.js: 6ms, proxy.ts: 10ms, application-code: 161ms)
+ GET / 200 in 98ms (next.js: 8ms, proxy.ts: 9ms, application-code: 81ms)
+ GET /danh-muc/phong-ngu 404 in 465ms (next.js: 421ms, proxy.ts: 6ms, application-code: 38ms)
+ GET /danh-muc/phong-ngu 404 in 191ms (next.js: 12ms, proxy.ts: 17ms, application-code: 162ms)
+ GET / 200 in 197ms (next.js: 6ms, proxy.ts: 9ms, application-code: 182ms)
+[browser] Image with src "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /san-pham 200 in 90ms (next.js: 42ms, proxy.ts: 10ms, application-code: 39ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /san-pham 200 in 43ms (next.js: 5ms, proxy.ts: 8ms, application-code: 30ms)
+ GET /san-pham 200 in 46ms (next.js: 5ms, proxy.ts: 7ms, application-code: 34ms)
+ GET / 200 in 63ms (next.js: 4ms, proxy.ts: 8ms, application-code: 51ms)
+✓ Compiled in 55ms
+ GET / 200 in 272ms (next.js: 93ms, proxy.ts: 101ms, application-code: 78ms)
